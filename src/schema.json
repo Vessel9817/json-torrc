@@ -1,0 +1,1099 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "$id": "https://raw.githubusercontent.com/Vessel9817/json-torrc/refs/heads/main/src/schema.json",
+    "$comment": "https://manpages.debian.org/stable/tor/torrc.5.en.html",
+    "type": "object",
+    "definitions": {
+        "boolean": {
+            "type": "integer",
+            "enum": [0, 1]
+        },
+        "autoBoolean": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/boolean"
+                },
+                {
+                    "type": "string",
+                    "const": "auto"
+                }
+            ]
+        }
+    },
+    "properties": {
+        "AccelDir": {
+            "type": "string"
+        },
+        "AccelName": {
+            "type": "string"
+        },
+        "AlternateBridgeAuthority": {},
+        "AvoidDiskWrites": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "BandwidthBurst": {},
+        "BandwidthRate": {},
+        "CacheDirectory": {},
+        "CacheDirectoryGroupReadable": {
+            "$ref": "#/definitions/autoBoolean",
+            "default": "auto"
+        },
+        "CircuitPriorityHalflife": {
+            "type": "integer",
+            "default": -1,
+            "anyOf": [
+                {
+                    "minimum": 1,
+                    "maximum": 2147483647
+                },
+                {
+                    "const": -1
+                }
+            ]
+        },
+        "ClientTransportPlugin": {},
+        "ConfluxEnabled": {
+            "$ref": "#/definitions/autoBoolean",
+            "default": "auto"
+        },
+        "ConfluxClientUX": {},
+        "ConnLimit": {
+            "type": "integer",
+            "default": 1000
+        },
+        "ConstrainedSockets": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "ConstrainedSockSize": {},
+        "ControlPort": {},
+        "ControlPortFileGroupReadable": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "ControlPortWriteToFile": {
+            "type": "string"
+        },
+        "ControlSocket": {
+            "default": 0,
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "integer",
+                    "const": 0
+                }
+            ]
+        },
+        "ControlSocketsGroupWritable": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "CookieAuthentication": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "CookieAuthFile": {
+            "type": "string"
+        },
+        "CookieAuthFileGroupReadable": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "CountPrivateBandwidth": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "DataDirectory": {
+            "type": "string"
+        },
+        "DataDirectoryGroupReadable": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "DirAuthority": {},
+        "DirAuthorityFallbackRate": {
+            "type": "number",
+            "default": 0.1
+        },
+        "DisableAllSwap": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "DisableDebuggerAttachment": {
+            "$ref": "#/definitions/boolean",
+            "default": 1
+        },
+        "DisableNetwork": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "ExtendByEd25519ID": {
+            "$ref": "#/definitions/autoBoolean",
+            "default": "auto"
+        },
+        "ExtORPort": {
+            "type": "string",
+            "default": "DataDirectory/extended_orport_auth_cookie"
+        },
+        "ExtORPortCookieAuthFile": {
+            "type": "string"
+        },
+        "ExtORPortCookieAuthFileGroupReadable": {
+            "$ref": "#/definitions/boolean",
+            "default": 0
+        },
+        "FallbackDir": {}, 
+        "FetchDirInfoEarly": {
+            "$ref": "#/definitions/boolean"
+        },
+        "FetchDirInfoExtraEarly": {
+            "$ref": "#/definitions/boolean"
+        },
+        "FetchHidServDescriptors": {
+            "$ref": "#/definitions/boolean"
+        },
+        "FetchServerDescriptors": {
+            "$ref": "#/definitions/boolean"
+        },
+        "FetchUselessDescriptors": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HardwareAccel": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HashedControlPassword": {
+            "type": "string"
+        },
+        "HTTPProxy": {
+            "$comment": "DEPRECATED: As of 0.3.1.0-alpha you should use HTTPSProxy.",
+            "type": "string"
+        },
+        "HTTPProxyAuthenticator": {
+            "$comment": "DEPRECATED: As of 0.3.1.0-alpha you should use HTTPSProxyAuthenticator.",
+            "type": "string"
+        },
+        "KeepalivePeriod": {
+            "type": "integer"
+        },
+        "KeepBindCapabilities": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "Log": {},
+        "LogMessageDomains": {
+            "$ref": "#/definitions/boolean"
+        },
+        "LogTimeGranularity": {
+            "type": "integer"
+        },
+        "MaxAdvertisedBandwidth": {},
+        "MaxUnparseableDescSizeToLog": {},
+        "MetricsPort": {},
+        "MetricsPortPolicy": {},
+        "NoExec": {
+            "$ref": "#/definitions/boolean"
+        },
+        "OutboundBindAddress": {
+            "type": "string"
+        },
+        "OutboundBindAddressExit": {
+            "type": "string"
+        },
+        "OutboundBindAddressOR": {
+            "type": "string"
+        },
+        "__OwningControllerProcess": {
+            "type": "integer"
+        },
+        "PerConnBWBurst": {},
+        "PerConnBWRate": {},
+        "OutboundBindAddressPT": {
+            "type": "string"
+        },
+        "PidFile": {
+            "type": "string"
+        },
+        "ProtocolWarnings": {
+            "$ref": "#/definitions/boolean"
+        },
+        "RelayBandwidthBurst": {},
+        "RelayBandwidthRate": {},
+        "RephistTrackTime": {},
+        "RunAsDaemon": {
+            "$ref": "#/definitions/boolean"
+        },
+        "SafeLogging": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/boolean"
+                },
+                {
+                    "type": "string",
+                    "const": "relay"
+                }
+            ]
+        },
+        "Sandbox": {
+            "$ref": "#/definitions/boolean"
+        },
+        "Schedulers": {
+            "type": "string",
+            "enum": ["KIST", "KISTLite", "Vanilla"]
+        },
+        "KISTSchedRunInterval": {},
+        "KISTSockBufSizeFactor": {
+            "type": "integer"
+        },
+        "Socks4Proxy": {
+            "type": "string"
+        },
+        "Socks5Proxy": {
+            "type": "string"
+        },
+        "Socks5ProxyUsername": {
+            "type": "string"
+        },
+        "Socks5ProxyPassword": {
+            "type": "string"
+        },
+        "SyslogIdentityTag": {
+            "type": "string"
+        },
+        "TruncateLogFile": {
+            "$ref": "#/definitions/boolean"
+        },
+        "UnixSocksGroupWritable": {
+            "$ref": "#/definitions/boolean"
+        },
+        "UseDefaultFallbackDirs": {
+            "$ref": "#/definitions/boolean"
+        },
+        "User": {
+            "type": "string"
+        },
+        "AllowNonRFC953Hostnames": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AutomapHostsOnResolve": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AutomapHostsSuffixes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "Bridge": {}, 
+        "CircuitPadding": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ReducedCircuitPadding": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ClientBootstrapConsensusAuthorityDownloadInitialDelay": {
+            "type": "integer"
+        },
+        "ClientBootstrapConsensusAuthorityOnlyDownloadInitialDelay": {
+            "type": "integer"
+        },
+        "ClientBootstrapConsensusFallbackDownloadInitialDelay": {
+            "type": "integer"
+        },
+        "ClientBootstrapConsensusMaxInProgressTries": {
+            "type": "integer"
+        },
+        "ClientDNSRejectInternalAddresses": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ClientOnionAuthDir": {
+            "type": "string"
+        },
+        "ClientOnly": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ClientPreferIPv6DirPort": {
+            "$comment": "DEPRECATED: This option has had no effect for some time.",
+            "$ref": "#/definitions/autoBoolean",
+            "default": "auto"
+        },
+        "ClientPreferIPv6ORPort": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "ClientRejectInternalAddresses": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "ClientUseIPv4": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ClientUseIPv6": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ConnectionPadding": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "ReducedConnectionPadding": {
+            "$ref": "#/definitions/boolean"
+        },
+        "DNSPort" : {},
+        "DownloadExtraInfo": {
+            "$ref": "#/definitions/boolean"
+        },
+        "EnforceDistinctSubnets": {
+            "$ref": "#/definitions/boolean"
+        },
+        "FascistFirewall": {
+            "$ref": "#/definitions/boolean"
+        },
+        "FirewallPorts": {
+            "$comment": "DEPRECATED: Use ReachableAddresses instead.",
+            "type": "array",
+            "default": [80, 443],
+            "uniqueItems": true,
+            "items": {
+                "type": "integer",
+                "minimum": 0
+            }
+        },
+        "LongLivedPorts": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            }
+        },
+        "MapAddress": {},
+        "MaxCircuitDirtiness": {
+            "type": "integer"
+        },
+        "MaxClientCircuitsPending": {
+            "type": "integer"
+        },
+        "NATDPort" : {},
+        "NewCircuitPeriod": {
+            "type": "integer"
+        },
+        "PathBiasCircThreshold": {
+            "type": "integer"
+        },
+        "PathBiasDropGuards": {
+            "type": "integer"
+        },
+        "PathBiasExtremeRate": {
+            "type": "integer"
+        },
+        "PathBiasNoticeRate": {
+            "type": "integer"
+        },
+        "PathBiasWarnRate": {
+            "type": "integer"
+        },
+        "PathBiasScaleThreshold": {
+            "type": "integer"
+        },
+        "PathBiasUseThreshold": {
+            "type": "integer"
+        },
+        "PathBiasNoticeUseRate": {
+            "type": "integer"
+        },
+        "PathBiasExtremeUseRate": {
+            "type": "integer"
+        },
+        "PathBiasScaleUseThreshold": {
+            "type": "integer"
+        },
+        "PathsNeededToBuildCircuits": {
+            "type": "integer"
+        },
+        "ReachableAddresses": {
+            "type": "string"
+        },
+        "ReachableDirAddresses": {
+            "$comment": "DEPRECATED: This option has had no effect for some time.",
+            "type": "string"
+        },
+        "ReachableORAddresses": {
+            "type": "string"
+        },
+        "SafeSocks": {
+            "$ref": "#/definitions/boolean"
+        },
+        "TestSocks": {
+            "$ref": "#/definitions/boolean"
+        },
+        "WarnPlaintextPorts": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            }
+        },
+        "RejectPlaintextPorts": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            }
+        },
+        "SocksPolicy": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "SocksPort": {},
+        "TokenBucketRefillInterval": {},
+        "TrackHostExits": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "TrackHostExitsExpire": {
+            "type": "integer"
+        },
+        "TransPort": {},
+        "TransProxyType": {
+            "type": "string",
+            "default": "default",
+            "enum": ["default", "TPROXY", "ipfw", "pf-divert"]
+        },
+        "UpdateBridgesFromAuthority": {
+            "$ref": "#/definitions/boolean"
+        },
+        "UseBridges": {
+            "$ref": "#/definitions/boolean"
+        },
+        "UseEntryGuards": {
+            "$ref": "#/definitions/boolean"
+        },
+        "UseGuardFraction": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "GuardLifetime" : {},
+        "NumDirectoryGuards": {
+            "type": "integer"
+        },
+        "NumEntryGuards": {
+            "type": "integer"
+        },
+        "NumPrimaryGuards": {
+            "type": "integer"
+        },
+        "VanguardsLiteEnabled": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "UseMicrodescriptors": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "VirtualAddrNetworkIPv4": {
+            "type": "string"
+        },
+        "VirtualAddrNetworkIPv6": {
+            "type": "string"
+        },
+        "HTTPTunnelPort": {},
+        "CircuitsAvailableTimeout": {
+            "type": "integer"
+        },
+        "LearnCircuitBuildTimeout": {
+            "$ref": "#/definitions/boolean"
+        },
+        "CircuitBuildTimeout": {
+            "type": "integer"
+        },
+        "CircuitStreamTimeout": {
+            "type": "integer"
+        },
+        "SocksTimeout": {
+            "type": "integer"
+        },
+        "DormantCanceledByStartup": {
+            "$ref": "#/definitions/boolean"
+        },
+        "DormantClientTimeout": {},
+        "DormantOnFirstStartup": {
+            "$ref": "#/definitions/boolean"
+        },
+        "DormantTimeoutDisabledByIdleStreams": {
+            "$ref": "#/definitions/boolean"
+        },
+        "DormantTimeoutEnabled": {
+            "$ref": "#/definitions/boolean"
+        },
+        "EntryNodes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "ExcludeNodes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "ExcludeExitNodes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "ExitNodes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "GeoIPExcludeUnknown": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "HSLayer2Nodes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "HSLayer3Nodes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "MiddleNodes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "NodeFamily": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "StrictNodes": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AccountingMax" : {},
+        "AccountingRule": {
+            "type": "string",
+            "enum": ["sum", "max", "in", "out"]
+        },
+        "AccountingStart": {},
+        "Address": {
+            "type": "string"
+        },
+        "AddressDisableIPv6": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AssumeReachable": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AssumeReachableIPv6": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "BridgeRelay": {
+            "$ref": "#/definitions/boolean"
+        },
+        "BridgeDistribution": {
+            "type": "string"
+        },
+        "ContactInfo": {
+            "type": "string",
+            "format": "email"
+        },
+        "DisableOOSCheck": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ExitPolicy": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "ExitPolicyRejectLocalInterfaces": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ExitPolicyRejectPrivate": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ExitRelay": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "ReevaluateExitPolicy": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ExtendAllowPrivateAddresses": {
+            "$ref": "#/definitions/boolean"
+        },
+        "GeoIPFile": {
+            "type": "string"
+        },
+        "GeoIPv6File": {
+            "type": "string"
+        },
+        "HeartbeatPeriod" : {},
+        "IPv6Exit": {
+            "$ref": "#/definitions/boolean"
+        },
+        "KeyDirectory": {
+            "type": "string"
+        },
+        "KeyDirectoryGroupReadable": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "MainloopStats": {
+            "$ref": "#/definitions/boolean"
+        },
+        "MaxHSDirCacheBytes": {},
+        "MaxMemInQueues": {},
+        "MaxOnionQueueDelay": {},
+        "MyFamily": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "FamilyId": {
+            "type": "string"
+        },
+        "FamilyKeyDirectory": {
+            "type": "string"
+        },
+        "Nickname": {
+            "type": "string"
+        },
+        "NumCPUs": {
+            "type": "integer"
+        },
+        "OfflineMasterKey": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ORPort" : {},
+        "PublishServerDescriptor": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+                "anyOf": [
+                    {
+                        "$ref": "#/definitions/boolean"
+                    },
+                    {
+                        "type": "string",
+                        "enum": ["v3", "bridge"]
+                    }
+                ]
+            }
+        },
+        "ReducedExitPolicy": {
+            "$ref": "#/definitions/boolean"
+        },
+        "RefuseUnknownExits": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "ServerDNSAllowBrokenConfig": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ServerDNSAllowNonRFC953Hostnames": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ServerDNSDetectHijacking": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ServerDNSRandomizeCase": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ServerDNSResolvConfFile": {
+            "type": "string"
+        },
+        "ServerDNSSearchDomains": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ServerDNSTestAddresses": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "ServerTransportListenAddr": {},
+        "ServerTransportOptions": {},
+        "ServerTransportPlugin": {},
+        "ShutdownWaitLength": {
+            "type": "integer"
+        },
+        "SigningKeyLifetime": {},
+        "SSLKeyLifetime": {},
+        "BridgeRecordUsageByCountry": {
+            "$ref": "#/definitions/boolean"
+        },
+        "CellStatistics": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ConnDirectionStatistics": {
+            "$ref": "#/definitions/boolean"
+        },
+        "DirReqStatistics": {
+            "$ref": "#/definitions/boolean"
+        },
+        "EntryStatistics": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ExitPortStatistics": {
+            "$ref": "#/definitions/boolean"
+        },
+        "ExtraInfoStatistics": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HiddenServiceStatistics": {
+            "$ref": "#/definitions/boolean"
+        },
+        "OverloadStatistics": {
+            "$ref": "#/definitions/boolean"
+        },
+        "PaddingStatistics": {
+            "$ref": "#/definitions/boolean"
+        },
+        "DirCache": {
+            "$ref": "#/definitions/boolean"
+        },
+        "DirPolicy": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "DirPort": {},
+        "DirPortFrontPage": {
+            "type": "string"
+        },
+        "MaxConsensusAgeForDiffs": {},
+        "DoSCircuitCreationEnabled": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "DoSCircuitCreationBurst": {
+            "type": "integer"
+        },
+        "DoSCircuitCreationDefenseTimePeriod": {},
+        "DoSCircuitCreationDefenseType": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+        },
+        "DoSCircuitCreationMinConnections": {
+            "type": "integer"
+        },
+        "DoSCircuitCreationRate": {
+            "type": "integer"
+        },
+        "DoSConnectionEnabled": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "DoSConnectionDefenseType": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+        },
+        "DoSConnectionMaxConcurrentCount": {
+            "type": "integer"
+        },
+        "DoSConnectionConnectRate": {
+            "type": "integer"
+        },
+        "DoSConnectionConnectBurst": {
+            "type": "integer"
+        },
+        "DoSConnectionConnectDefenseTimePeriod": {}, 
+        "DoSRefuseSingleHopClientRendezvous": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "DoSStreamCreationEnabled": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "DoSStreamCreationDefenseType": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+        },
+        "DoSStreamCreationRate": {
+            "type": "integer"
+        },
+        "DoSStreamCreationBurst": {
+            "type": "integer"
+        },
+        "HiddenServiceEnableIntroDoSDefense": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HiddenServiceEnableIntroDoSBurstPerSec": {
+            "type": "integer"
+        },
+        "HiddenServiceEnableIntroDoSRatePerSec": {
+            "type": "integer"
+        },
+        "HiddenServicePoWDefensesEnabled": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HiddenServicePoWQueueRate": {
+            "type": "integer"
+        },
+        "HiddenServicePoWQueueBurst": {
+            "type": "integer"
+        },
+        "CompiledProofOfWorkHash": {
+            "$ref": "#/definitions/autoBoolean"
+        },
+        "AuthoritativeDirectory": {
+            "$ref": "#/definitions/boolean"
+        },
+        "BridgeAuthoritativeDir": {
+            "$ref": "#/definitions/boolean"
+        },
+        "V3AuthoritativeDirectory": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AuthDirBadExit": {},
+        "AuthDirMiddleOnly": {},
+        "AuthDirFastGuarantee": {},
+        "AuthDirGuardBWGuarantee": {},
+        "AuthDirHasIPv6Connectivity": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AuthDirInvalid": {},
+        "AuthDirListBadExits": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AuthDirListMiddleOnly": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AuthDirMaxServersPerAddr": {
+            "type": "integer"
+        },
+        "AuthDirPinKeys": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AuthDirReject": {},
+        "AuthDirRejectRequestsUnderLoad": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AuthDirBadExitCCs": {},
+        "AuthDirInvalidCCs": {},
+        "AuthDirMiddleOnlyCCs": {},
+        "AuthDirRejectCCs": {},
+        "AuthDirSharedRandomness": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AuthDirTestEd25519LinkKeys": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AuthDirTestReachability": {
+            "$ref": "#/definitions/boolean"
+        },
+        "AuthDirVoteGuard": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "AuthDirVoteGuardBwThresholdFraction": {
+            "type": "number"
+        },
+        "AuthDirVoteGuardGuaranteeTimeKnown": {},
+        "AuthDirVoteGuardGuaranteeWFU": {
+            "type": "number"
+        },
+        "AuthDirVoteStableGuaranteeMinUptime": {},
+        "AuthDirVoteStableGuaranteeMTBF": {},
+        "BridgePassword": {
+            "type": "string"
+        },
+        "ConsensusParams": {},
+        "DirAllowPrivateAddresses": {
+            "$ref": "#/definitions/boolean"
+        },
+        "GuardfractionFile": {
+            "type": "string"
+        },
+        "MinMeasuredBWsForAuthToIgnoreAdvertised": {
+            "type": "integer"
+        },
+        "MinUptimeHidServDirectoryV2": {},
+        "RecommendedClientVersions": {
+            "type": "string"
+        },
+        "RecommendedServerVersions": {
+            "type": "string"
+        },
+        "RecommendedVersions": {
+            "type": "string"
+        },
+        "MinimalAcceptedServerVersion": {
+            "type": "string"
+        },
+        "V3AuthDistDelay": {},
+        "V3AuthNIntervalsValid": {
+            "type": "integer",
+            "minimum": 2
+        },
+        "V3AuthUseLegacyKey": {
+            "$ref": "#/definitions/boolean"
+        },
+        "V3AuthVoteDelay": {},
+        "V3AuthVotingInterval": {},
+        "V3BandwidthsFile": {
+            "type": "string"
+        },
+        "VersioningAuthoritativeDirectory": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HiddenServiceAllowUnknownPorts": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HiddenServiceDir": {
+            "type": "string"
+        },
+        "HiddenServiceDirGroupReadable": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HiddenServiceExportCircuitID": {
+            "type": "string",
+            "default": "",
+            "enum": ["", "haproxy"]
+        },
+        "HiddenServiceOnionBalanceInstance": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HiddenServiceMaxStreams": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 65536
+        },
+        "HiddenServiceMaxStreamsCloseCircuit": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HiddenServiceNumIntroductionPoints": {
+            "type": "integer",
+            "default": 3,
+            "maximum": 20
+        },
+        "HiddenServicePort": {},
+        "HiddenServiceVersion": {
+            "type": "number",
+            "default": 3,
+            "const": 3
+        },
+        "HiddenServiceSingleHopMode": {
+            "$ref": "#/definitions/boolean"
+        },
+        "HiddenServiceNonAnonymousMode": {
+            "$ref": "#/definitions/boolean"
+        },
+        "PublishHidServDescriptors": {
+            "$ref": "#/definitions/boolean"
+        },
+        "TestingTorNetwork": {
+            "$ref": "#/definitions/boolean"
+        },
+        "TestingAuthDirTimeToLearnReachability": {},
+        "TestingAuthKeyLifetime": {},
+        "TestingAuthKeySlop": {},
+        "TestingBridgeBootstrapDownloadInitialDelay": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0
+        },
+        "TestingBridgeDownloadInitialDelay": {
+            "type": "integer",
+            "default": 10800,
+            "minimum": 0
+        },
+        "TestingClientConsensusDownloadInitialDelay": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0
+        },
+        "TestingClientDownloadInitialDelay": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0
+        },
+        "TestingClientMaxIntervalWithoutRequest": {},
+        "TestingDirAuthVoteExit": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "TestingDirAuthVoteExitIsStrict": {
+            "$ref": "#/definitions/boolean"
+        },
+        "TestingDirAuthVoteGuard": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "TestingDirAuthVoteGuardIsStrict": {
+            "$ref": "#/definitions/boolean"
+        },
+        "TestingDirAuthVoteHSDir": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "TestingDirAuthVoteHSDirIsStrict": {
+            "$ref": "#/definitions/boolean"
+        },
+        "TestingDirConnectionMaxStall": {},
+        "TestingEnableCellStatsEvent": {
+            "$ref": "#/definitions/boolean"
+        },
+        "TestingEnableConnBwEvent": {
+            "$ref": "#/definitions/boolean"
+        },
+        "TestingLinkCertLifetime": {},
+        "TestingLinkKeySlop": {},
+        "TestingMinExitFlagThreshold": {},
+        "TestingMinFastFlagThreshold": {},
+        "TestingMinTimeToReportBandwidth": {},
+        "TestingServerConsensusDownloadInitialDelay": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0
+        },
+        "TestingServerDownloadInitialDelay": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0
+        },
+        "TestingSigningKeySlop": {},
+        "TestingV3AuthInitialDistDelay": {},
+        "TestingV3AuthInitialVoteDelay": {},
+        "TestingV3AuthInitialVotingInterval": {},
+        "TestingV3AuthVotingStartOffset": {},
+        "__ControlPort": {
+            "$ref": "#/definitions/ControlPort"
+        },
+        "__DirPort": {
+            "$ref": "#/definitions/DirPort"
+        },
+        "__DNSPort": {
+            "$ref": "#/definitions/DNSPort"
+        },
+        "__ExtORPort": {
+            "$ref": "#/definitions/ExtORPort"
+        },
+        "__NATDPort": {
+            "$ref": "#/definitions/NATDPort"
+        },
+        "__ORPort": {
+            "$ref": "#/definitions/ORPort"
+        },
+        "__SocksPort": {
+            "$ref": "#/definitions/SocksPort"
+        },
+        "__TransPort": {
+            "$ref": "#/definitions/TransPort"
+        }
+    }
+}
