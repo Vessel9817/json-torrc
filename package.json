@@ -2,16 +2,25 @@
     "$schema": "https://www.schemastore.org/package.json",
     "name": "json-torrc",
     "version": "0.0.0",
-    "description": "",
+    "description": "Used to maintain torrc files from specifications",
     "private": true,
     "main": "src/cli.ts",
     "type": "module",
     "bin": {
-        "workspace-sync": "./dist/cli.js"
+        "json-torrc": "./dist/cli.js"
     },
     "exports": {
         ".": "./dist/index.js"
     },
+    "files": [
+        "tsconfig.json",
+        "*.md",
+        "src/",
+        "dist/",
+        "dist/schema.json",
+        ".gitignore",
+        "badge.svg"
+    ],
     "repository": {
         "type": "git",
         "url": "git+https://github.com/Vessel9817/json-torrc.git"
@@ -22,16 +31,21 @@
         "url": "https://github.com/Vessel9817/json-torrc/issues"
     },
     "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1",
+        "test": "tsx --test \"test/**/*.test.ts\"",
+        "start": "tsx ./src/cli.ts",
         "build": "tsc",
         "tsc": "tsc --noEmit && tsc -p test"
     },
     "devDependencies": {
         "@types/node": "^26.6.6",
         "@typescript/native": "npm:typescript@^7.0.2",
+        "tslib": "^2.9.1",
+        "tsx": "^4.23.15",
         "typescript": "npm:@typescript/typescript6@^6.0.2"
     },
     "dependencies": {
+        "ajv": "^8.20.0",
+        "ajv-formats": "^3.0.1",
         "commander": "^15.1.0"
     }
 }

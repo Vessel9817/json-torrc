@@ -1,8 +1,9 @@
 {
-    "$schema": "https://json-schema.org/draft-07/schema#",
+    "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://raw.githubusercontent.com/Vessel9817/json-torrc/refs/heads/main/src/schema.json",
     "$comment": "https://manpages.debian.org/stable/tor/torrc.5.en.html",
     "type": "object",
+    "additionalProperties": true,
     "definitions": {
         "boolean": {
             "type": "integer",
@@ -21,6 +22,12 @@
         }
     },
     "properties": {
+        "$schema": {
+            "$comment": "The metaschema URI",
+            "type": "string",
+            "default": "https://raw.githubusercontent.com/Vessel9817/json-torrc/refs/heads/main/src/schema.json",
+            "format": "uri-reference"
+        },
         "AccelDir": {
             "type": "string"
         },
@@ -1072,28 +1079,28 @@
         "TestingV3AuthInitialVotingInterval": {},
         "TestingV3AuthVotingStartOffset": {},
         "__ControlPort": {
-            "$ref": "#/definitions/ControlPort"
+            "$ref": "#/properties/ControlPort"
         },
         "__DirPort": {
-            "$ref": "#/definitions/DirPort"
+            "$ref": "#/properties/DirPort"
         },
         "__DNSPort": {
-            "$ref": "#/definitions/DNSPort"
+            "$ref": "#/properties/DNSPort"
         },
         "__ExtORPort": {
-            "$ref": "#/definitions/ExtORPort"
+            "$ref": "#/properties/ExtORPort"
         },
         "__NATDPort": {
-            "$ref": "#/definitions/NATDPort"
+            "$ref": "#/properties/NATDPort"
         },
         "__ORPort": {
-            "$ref": "#/definitions/ORPort"
+            "$ref": "#/properties/ORPort"
         },
         "__SocksPort": {
-            "$ref": "#/definitions/SocksPort"
+            "$ref": "#/properties/SocksPort"
         },
         "__TransPort": {
-            "$ref": "#/definitions/TransPort"
+            "$ref": "#/properties/TransPort"
         }
     }
 }

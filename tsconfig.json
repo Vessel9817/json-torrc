@@ -42,6 +42,7 @@
         "noUncheckedSideEffectImports": true,
         "moduleDetection": "force",
         "skipLibCheck": true,
+        "importHelpers": true
     },
     "include": ["**/*"],
     "exclude": ["**/node_modules"]
