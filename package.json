@@ -4,14 +4,21 @@
     "version": "0.0.0",
     "description": "",
     "private": true,
-    "main": "src/cli.js",
+    "main": "src/cli.ts",
     "type": "module",
+    "bin": {
+        "workspace-sync": "./dist/cli.js"
+    },
+    "exports": {
+        ".": "./dist/index.js"
+    },
     "repository": {
         "type": "git",
         "url": "git+https://github.com/Vessel9817/json-torrc.git"
     },
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
+        "build": "tsc",
         "tsc": "tsc --noEmit && tsc -p test"
     },
     "devDependencies": {
