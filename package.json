@@ -1,0 +1,25 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "name": "json-torrc",
+    "version": "0.0.0",
+    "description": "",
+    "private": true,
+    "main": "src/cli.js",
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Vessel9817/json-torrc.git"
+    },
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "tsc": "tsc --noEmit && tsc -p test"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.6",
+        "@typescript/native": "npm:typescript@^7.0.2",
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
+    },
+    "dependencies": {
+        "commander": "^15.1.0"
+    }
+}
