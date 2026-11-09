@@ -1,0 +1,6 @@
+{
+    "$schema": "../../../src/schema.json",
+    "options": {
+        "TestSocks": true // Error
+    }
+}

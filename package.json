@@ -17,7 +17,7 @@
         "*.md",
         "src/",
         "dist/",
-        "src/schema.json",
+        "dist/schema.json",
         ".gitignore",
         "badge.svg"
     ],
@@ -31,7 +31,7 @@
         "url": "https://github.com/Vessel9817/json-torrc/issues"
     },
     "scripts": {
-        "test": "tsx --test \"test/**/*.test.ts\"",
+        "test": "tsx --test \"test/**/*.spec.ts\"",
         "start": "tsx ./src/cli.ts",
         "build": "tsc",
         "tsc": "tsc --noEmit && tsc -p test"
