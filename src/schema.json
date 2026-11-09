@@ -19,6 +19,19 @@
                 }
             ]
         },
+        "raw": {
+            "type": "object",
+            "properties": {
+                "prepend": {
+                    "description": "A raw string to prepend to the generated torrc",
+                    "type": "string"
+                },
+                "append": {
+                    "description": "A raw string to append to the generated torrc",
+                    "type": "string"
+                }
+            }
+        },
         "torrc": {
             "$comment": "https://manpages.debian.org/stable/tor/torrc.5.en.html",
             "type": "object",
@@ -1110,6 +1123,9 @@
         },
         "options": {
             "$ref": "#/definitions/torrc"
+        },
+        "raw": {
+            "$ref": "#/definitions/raw"
         }
     }
 }
