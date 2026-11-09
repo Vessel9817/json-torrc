@@ -1,4 +1,3 @@
-import type { PathLike } from 'node:fs';
 import fs from 'node:fs/promises';
 import { validateAction } from './validate';
 
@@ -32,7 +31,7 @@ export function convert(spec: Record<string, any>): string {
     return out.join('\n');
 }
 
-export async function convertAction(src: PathLike, dest: PathLike): Promise<void> {
+export async function convertAction(src: string, dest: string): Promise<void> {
     const spec = await validateAction(src);
     
     if (spec === undefined) {
@@ -41,5 +40,5 @@ export async function convertAction(src: PathLike, dest: PathLike): Promise<void
 
     const contents = convert(spec);
 
-    return await fs.writeFile(dest.toString(), contents);
+    return await fs.writeFile(dest, contents);
 }
