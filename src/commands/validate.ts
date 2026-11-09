@@ -98,6 +98,14 @@ export async function validate(file: string): Promise<any> {
 
     await validator(doc);
 
+    if (validator.errors != null) {
+        throw new AssertionError({
+            message: `Failed to validate file "${file}" against schema file "${ref}"\n`
+                + `Showing first error out of ${validator.errors.length} total error(s)\n`
+                + util.formatWithOptions({ colors: true }, '%O', validator.errors[0])
+        });
+    }
+
     return doc;
 }
 
