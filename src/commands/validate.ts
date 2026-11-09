@@ -5,8 +5,9 @@ import assert, { AssertionError } from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parse as parseYaml } from 'yaml';
 import util from 'node:util';
+import { parse as parseYaml } from 'yaml';
+import { NO_COLOR } from '../env';
 
 async function readDocument(file: string): Promise<unknown> {
     // Removing dot prefix from file extension
@@ -102,7 +103,7 @@ export async function validate(file: string): Promise<any> {
         throw new AssertionError({
             message: `Failed to validate file "${file}" against schema file "${ref}"\n`
                 + `Showing first error out of ${validator.errors.length} total error(s)\n`
-                + util.formatWithOptions({ colors: true }, '%O', validator.errors[0])
+                + util.formatWithOptions({ colors: !NO_COLOR }, '%O', validator.errors[0])
         });
     }
 
