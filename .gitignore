@@ -5,3 +5,9 @@
 
 # Dependencies
 node_modules
+
+# Temporary files
+tmp
+temp
+*.old
+*.bak
