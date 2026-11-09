@@ -94,9 +94,6 @@ export async function validate(file: string): Promise<any> {
     const validator = ajv.getSchema(schemaUri)
         ?? await ajv.compileAsync(await loadSchema(schemaUri));
 
-    console.log(`Schema: ${JSON.stringify(validator.schema, null, 2)}\n`);
-    console.log(`Document: ${JSON.stringify(doc, null, 2)}`);
-
     await validator(doc);
 
     if (validator.errors != null) {
