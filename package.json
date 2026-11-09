@@ -16,8 +16,8 @@
         "tsconfig.json",
         "*.md",
         "src/",
+        "!src/schema.json",
         "dist/",
-        "dist/schema.json",
         ".gitignore",
         "badge.svg"
     ],

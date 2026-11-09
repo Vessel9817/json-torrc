@@ -11,3 +11,8 @@ tmp
 temp
 *.old
 *.bak
+
+# Outputs
+dist
+coverage
+*.tgz
