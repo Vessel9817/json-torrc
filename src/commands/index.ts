@@ -1,1 +1,2 @@
-import * from './validate';
+export * from './validate';
+export * from './convert';

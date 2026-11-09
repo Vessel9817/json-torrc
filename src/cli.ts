@@ -2,7 +2,14 @@
 
 import { program } from 'commander';
 import file from '../package.json' with { type: 'json' };
-import { validateAction } from './commands/index';
+import { convertAction, validateAction } from './commands/index';
+
+program
+    .command('convert')
+    .description('Convert specification file to a torrc file')
+    .argument('<src>', 'Path to the torrc specification file')
+    .argument('<dest>', 'Path to save the torrc file to')
+    .action(convertAction);
 
 program
     .command('validate')
