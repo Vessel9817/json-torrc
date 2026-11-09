@@ -17,7 +17,7 @@
         "*.md",
         "src/",
         "dist/",
-        "dist/schema.json",
+        "src/schema.json",
         ".gitignore",
         "badge.svg"
     ],
