@@ -19,7 +19,7 @@ export async function validate(doc: any): Promise<void> {
 
 export async function validateAction(target: PathLike): Promise<any> {
     const filePath = target.toString();
-    const file = await fs.readFile(filePath, 'utf8');
+    const file = JSON.parse(await fs.readFile(filePath, 'utf8'));
 
     try {
         await validate(file);
