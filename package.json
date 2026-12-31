@@ -32,6 +32,7 @@
     },
     "scripts": {
         "test": "tsx --test \"test/**/*.spec.ts\"",
+        "test:coverage": "tsx --test --experimental-test-coverage \"test/**/*.spec.ts\"",
         "start": "tsx ./src/cli.ts",
         "build": "tsc",
         "tsc": "tsc --noEmit && tsc -p test"
