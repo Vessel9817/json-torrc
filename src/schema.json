@@ -37,6 +37,10 @@
             "type": "object",
             "description": "torrc options",
             "properties": {
+                "%include": {
+                    "type": "string",
+                    "format": "uri-reference"
+                },
                 "AccelDir": {
                     "type": "string"
                 },
