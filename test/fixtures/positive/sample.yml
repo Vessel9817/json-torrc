@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../../../src/schema.json
+
+options:
+  TestSocks: 1
