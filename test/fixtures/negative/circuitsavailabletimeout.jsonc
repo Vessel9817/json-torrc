@@ -1,0 +1,6 @@
+{
+    "$schema": "../../../src/schema.json",
+    "options": {
+        "CircuitsAvailableTimeout": 86401 // Error
+    }
+}

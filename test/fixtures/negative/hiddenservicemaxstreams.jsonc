@@ -1,0 +1,6 @@
+{
+    "$schema": "../../../src/schema.json",
+    "options": {
+        "HiddenServiceMaxStreams": 65536 // Error
+    }
+}
