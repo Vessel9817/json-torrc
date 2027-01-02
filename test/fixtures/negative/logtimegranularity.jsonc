@@ -1,0 +1,6 @@
+{
+    "$schema": "../../../src/schema.json",
+    "options": {
+        "LogTimeGranularity": 0 // Error
+    }
+}

@@ -48,19 +48,22 @@
                     "type": "string"
                 },
                 "AlternateBridgeAuthority": {},
+                "AlternateDirAuthority": {},
                 "AvoidDiskWrites": {
                     "$ref": "#/definitions/boolean",
                     "default": 0
                 },
                 "BandwidthBurst": {},
                 "BandwidthRate": {},
-                "CacheDirectory": {},
+                "CacheDirectory": {
+                    "type": "string"
+                },
                 "CacheDirectoryGroupReadable": {
                     "$ref": "#/definitions/autoBoolean",
                     "default": "auto"
                 },
                 "CircuitPriorityHalflife": {
-                    "type": "integer",
+                    "type": "number",
                     "default": -1,
                     "anyOf": [
                         {
@@ -77,7 +80,11 @@
                     "$ref": "#/definitions/autoBoolean",
                     "default": "auto"
                 },
-                "ConfluxClientUX": {},
+                "ConfluxClientUX": {
+                    "type": "string",
+                    "default": "throughput",
+                    "enum": ["throughput", "latency", "throughput_lowmem", "latency_lowmem"]
+                },
                 "ConnLimit": {
                     "type": "integer",
                     "default": 1000
@@ -195,6 +202,12 @@
                     "$comment": "DEPRECATED: As of 0.3.1.0-alpha you should use HTTPSProxyAuthenticator.",
                     "type": "string"
                 },
+                "HTTPSProxy": {
+                    "type": "string"
+                },
+                "HTTPSProxyAuthenticator": {
+                    "type": "string"
+                },
                 "KeepalivePeriod": {
                     "type": "integer"
                 },
@@ -206,12 +219,18 @@
                     "$ref": "#/definitions/boolean"
                 },
                 "LogTimeGranularity": {
-                    "type": "integer"
+                    "type": "integer",
+                    "minimum": 1
                 },
                 "MaxAdvertisedBandwidth": {},
                 "MaxUnparseableDescSizeToLog": {},
                 "MetricsPort": {},
-                "MetricsPortPolicy": {},
+                "MetricsPortPolicy": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
                 "NoExec": {
                     "$ref": "#/definitions/boolean"
                 },
@@ -259,12 +278,15 @@
                     "$ref": "#/definitions/boolean"
                 },
                 "Schedulers": {
-                    "type": "string",
-                    "enum": ["KIST", "KISTLite", "Vanilla"]
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "enum": ["KIST", "KISTLite", "Vanilla"]
+                    }
                 },
                 "KISTSchedRunInterval": {},
                 "KISTSockBufSizeFactor": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "Socks4Proxy": {
                     "type": "string"
@@ -273,14 +295,19 @@
                     "type": "string"
                 },
                 "Socks5ProxyUsername": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
                 },
                 "Socks5ProxyPassword": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
                 },
                 "SyslogIdentityTag": {
                     "type": "string"
                 },
+                "TCPProxy": {},
                 "TruncateLogFile": {
                     "$ref": "#/definitions/boolean"
                 },
@@ -342,7 +369,7 @@
                     "$ref": "#/definitions/autoBoolean"
                 },
                 "ClientRejectInternalAddresses": {
-                    "$ref": "#/definitions/autoBoolean"
+                    "$ref": "#/definitions/boolean"
                 },
                 "ClientUseIPv4": {
                     "$ref": "#/definitions/boolean"
@@ -400,13 +427,13 @@
                     "type": "integer"
                 },
                 "PathBiasExtremeRate": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "PathBiasNoticeRate": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "PathBiasWarnRate": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "PathBiasScaleThreshold": {
                     "type": "integer"
@@ -415,26 +442,35 @@
                     "type": "integer"
                 },
                 "PathBiasNoticeUseRate": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "PathBiasExtremeUseRate": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "PathBiasScaleUseThreshold": {
                     "type": "integer"
                 },
                 "PathsNeededToBuildCircuits": {
-                    "type": "integer"
+                    "type": "number"
                 },
                 "ReachableAddresses": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "ReachableDirAddresses": {
                     "$comment": "DEPRECATED: This option has had no effect for some time.",
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "ReachableORAddresses": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 },
                 "SafeSocks": {
                     "$ref": "#/definitions/boolean"
@@ -513,7 +549,8 @@
                 },
                 "HTTPTunnelPort": {},
                 "CircuitsAvailableTimeout": {
-                    "type": "integer"
+                    "type": "integer",
+                    "maximum": 86400
                 },
                 "LearnCircuitBuildTimeout": {
                     "$ref": "#/definitions/boolean"
@@ -619,8 +656,7 @@
                     "type": "string"
                 },
                 "ContactInfo": {
-                    "type": "string",
-                    "format": "email"
+                    "type": "string"
                 },
                 "DisableOOSCheck": {
                     "$ref": "#/definitions/boolean"
@@ -681,7 +717,8 @@
                     "type": "string"
                 },
                 "Nickname": {
-                    "type": "string"
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9]{1,19}$"
                 },
                 "NumCPUs": {
                     "type": "integer"
@@ -840,6 +877,20 @@
                 "DoSStreamCreationBurst": {
                     "type": "integer"
                 },
+                "DoSBeginDirRateEnabled": {
+                    "$ref": "#/definitions/autoBoolean"
+                },
+                "DoSBeginDirDefenseType": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                },
+                "DoSBeginDirRate": {
+                    "type": "integer"
+                },
+                "DoSBeginDirBurst": {
+                    "type": "integer"
+                },
                 "HiddenServiceEnableIntroDoSDefense": {
                     "$ref": "#/definitions/boolean"
                 },
@@ -894,11 +945,34 @@
                 "AuthDirRejectRequestsUnderLoad": {
                     "$ref": "#/definitions/boolean"
                 },
-                "AuthDirBadExitCCs": {},
-                "AuthDirInvalidCCs": {},
-                "AuthDirMiddleOnlyCCs": {},
-                "AuthDirRejectCCs": {},
+                "AuthDirBadExitCCs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "AuthDirInvalidCCs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "AuthDirMiddleOnlyCCs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "AuthDirRejectCCs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
                 "AuthDirSharedRandomness": {
+                    "$ref": "#/definitions/boolean"
+                },
+                "AuthDirSupport048Clients": {
                     "$ref": "#/definitions/boolean"
                 },
                 "AuthDirTestEd25519LinkKeys": {
@@ -975,8 +1049,8 @@
                 },
                 "HiddenServiceExportCircuitID": {
                     "type": "string",
-                    "default": "",
-                    "enum": ["", "haproxy"]
+                    "default": "none",
+                    "enum": ["none", "haproxy"]
                 },
                 "HiddenServiceOnionBalanceInstance": {
                     "$ref": "#/definitions/boolean"
@@ -985,7 +1059,7 @@
                     "type": "integer",
                     "default": 0,
                     "minimum": 0,
-                    "maximum": 65536
+                    "maximum": 65535
                 },
                 "HiddenServiceMaxStreamsCloseCircuit": {
                     "$ref": "#/definitions/boolean"

@@ -1,0 +1,8 @@
+{
+    "$schema": "../../../src/schema.json",
+    "__proto__": {
+        "options": {
+            "TestSocks": true
+        }
+    }
+}
